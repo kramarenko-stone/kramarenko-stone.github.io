@@ -184,9 +184,9 @@
  /* Mobile & touch refinements */
  html, body {
  max-width: 100%;
- overflow-x: hidden;
+ overflow-x: clip;
  -webkit-text-size-adjust: 100%;
- overscroll-behavior-y: none;
+ 
  }
  .topbar {
  padding: calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left));
@@ -277,30 +277,7 @@
  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
  const rows = [];
  if (!q || 'автобіографія крамаренко камінь'.includes(q)) {
- rows.push(`<button class="toc-btn ${current === 0 ? 'active' : ''}" onclick="goPage(0);
-
- (function() {
- let startX = 0, startY = 0, tracking = false;
- const cardEl = document.getElementById('card');
- cardEl.addEventListener('touchstart', (e) => {
- if (document.getElementById('drawer').classList.contains('open')) return;
- if (e.touches.length !== 1) return;
- startX = e.touches[0].clientX;
- startY = e.touches[0].clientY;
- tracking = true;
- }, { passive: true });
- cardEl.addEventListener('touchend', (e) => {
- if (!tracking || !e.changedTouches.length) return;
- tracking = false;
- const dx = e.changedTouches[0].clientX - startX;
- const dy = e.changedTouches[0].clientY - startY;
- if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
- if (dx < 0 && current < POEMS.length) goPage(current + 1);
- if (dx > 0 && current > 0) goPage(current - 1);
- }
- }, { passive: true });
- })();
-openDrawer(false);">
+ rows.push(`<button class="toc-btn ${current === 0 ? 'active' : ''}" onclick="goPage(0);openDrawer(false);">
  <span class="toc-num">★</span>
  <span><div class="toc-t">Автобіографія</div><div class="toc-m">31.01.1959 — 16.12.2026</div></span>
  </button>`);
